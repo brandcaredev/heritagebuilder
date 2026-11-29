@@ -107,6 +107,7 @@ const MapPositionSelector = ({
                   (data.address.country_code !== "ro" &&
                     data.address.country_code !== "rs" &&
                     data.address.country_code !== "ua" &&
+                    data.address.country_code !== "hu" &&
                     data.address.country_code !== "sk")
                 ) {
                   toast.error(t("map.invalidCountry"));

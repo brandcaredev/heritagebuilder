@@ -1,12 +1,16 @@
 "use server";
 
-import { Locales } from "@/lib/constans";
+import { getPathname } from "@/i18n/routing";
+import { Locales, type LocaleType } from "@/lib/constans";
 import { getURL } from "@/lib/utils";
 import { createClient } from "@/supabase/server";
 import { forgotPasswordSchema } from "./forgot-password-schema";
 
-function getSafeLocale(locale: string) {
-  return Object.keys(Locales).includes(locale) ? locale : "hu";
+function getSafeLocale(locale: string): LocaleType {
+  const supportedLocales = Object.keys(Locales) as LocaleType[];
+  return supportedLocales.includes(locale as LocaleType)
+    ? (locale as LocaleType)
+    : "hu";
 }
 
 export async function requestPasswordReset(data: FormData, locale: string) {
@@ -22,11 +26,17 @@ export async function requestPasswordReset(data: FormData, locale: string) {
 
   const safeLocale = getSafeLocale(locale);
   const supabase = await createClient();
+  const resetPath = getPathname({
+    href: "/reset-password",
+    locale: safeLocale,
+  });
+  const redirectUrl = new URL("/api/auth/confirm", getURL());
+  redirectUrl.searchParams.set("next", resetPath);
 
   const { error } = await supabase.auth.resetPasswordForEmail(
     parsedData.email,
     {
-      redirectTo: `${getURL()}/api/auth/confirm?next=/${safeLocale}/reset-password`,
+      redirectTo: redirectUrl.toString(),
     },
   );
 
