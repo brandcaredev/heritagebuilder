@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Locales, type LocaleType } from "@/lib/constans";
 import { isValidGuidePhoneNumber } from "@/lib/guide-phone-validation";
 import { cn } from "@/lib/utils";
@@ -59,7 +59,11 @@ export default function GuideRegistrationForm({
   const [selectedCityIds, setSelectedCityIds] = useState<number[]>([]);
   const [selectedLanguages, setSelectedLanguages] = useState<string[]>([]);
   const [languageDraft, setLanguageDraft] = useState("");
-  const [activeBioLanguage, setActiveBioLanguage] = useState<LocaleType>(locale);
+  const [activeBioLanguage, setActiveBioLanguage] =
+    useState<LocaleType>(locale);
+  const [summaryTranslations, setSummaryTranslations] = useState<
+    Record<LocaleType, string>
+  >({ en: "", hu: "" });
   const [bioTranslations, setBioTranslations] = useState<
     Record<LocaleType, string>
   >({ en: "", hu: "" });
@@ -124,11 +128,13 @@ export default function GuideRegistrationForm({
     try {
       const form = event.currentTarget;
       const formData = new FormData(form);
-      const name = String(formData.get("name") ?? "").trim();
-      const email = String(formData.get("email") ?? "").trim();
-      const phone = String(formData.get("phone") ?? "").trim();
-      const bioEnglish = String(formData.get("bioEnglish") ?? "").trim();
-      const bioHungarian = String(formData.get("bioHungarian") ?? "").trim();
+      const readText = (key: string) => {
+        const value = formData.get(key);
+        return typeof value === "string" ? value.trim() : "";
+      };
+      const name = readText("name");
+      const email = readText("email");
+      const phone = readText("phone");
       const profilePhoto = formData.get("profilePhoto");
       const publication = formData.get("publication");
 
@@ -148,7 +154,11 @@ export default function GuideRegistrationForm({
         throw new LocalizedFormError(t("registration.phoneInvalid"));
       }
 
-      if (!bioEnglish || !bioHungarian) {
+      if (!summaryTranslations.en.trim() || !summaryTranslations.hu.trim()) {
+        throw new LocalizedFormError(t("registration.summaryRequired"));
+      }
+
+      if (!bioTranslations.en.trim() || !bioTranslations.hu.trim()) {
         throw new LocalizedFormError(t("registration.bioRequired"));
       }
 
@@ -218,6 +228,7 @@ export default function GuideRegistrationForm({
       setPublicationFile(null);
       setSelectedLanguages([]);
       setLanguageDraft("");
+      setSummaryTranslations({ en: "", hu: "" });
       setBioTranslations({ en: "", hu: "" });
     } catch (submissionError) {
       setError(
@@ -431,52 +442,82 @@ export default function GuideRegistrationForm({
             ))}
           </div>
         </fieldset>
-        <div className="flex flex-col gap-3 md:col-span-2">
+        <Tabs
+          value={activeBioLanguage}
+          onValueChange={(value) => setActiveBioLanguage(value as LocaleType)}
+          className="md:col-span-2"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label
-              htmlFor="guide-bio"
-              className="text-brown-900 text-sm font-semibold"
+            <p
+              id="guide-description-language"
+              className="text-brown-700 text-sm"
             >
-              {t("bio")} ({tCommon(activeBioLanguage)})
-            </label>
-            <Tabs
-              value={activeBioLanguage}
-              onValueChange={(value) =>
-                setActiveBioLanguage(value as LocaleType)
-              }
-            >
-              <TabsList>
-                {Object.values(Locales).map((language) => (
-                  <TabsTrigger key={language} value={language}>
-                    {tCommon(language)}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </Tabs>
+              {t("registration.bioLanguageHint")}
+            </p>
+            <TabsList aria-labelledby="guide-description-language">
+              {Object.values(Locales).map((language) => (
+                <TabsTrigger key={language} value={language}>
+                  {tCommon(language)}
+                </TabsTrigger>
+              ))}
+            </TabsList>
           </div>
-          <p className="text-brown-700 text-sm">
-            {t("registration.bioLanguageHint")}
-          </p>
-          <Textarea
-            id="guide-bio"
-            value={bioTranslations[activeBioLanguage]}
-            onChange={(event) => {
-              const value = event.currentTarget.value;
-              setBioTranslations((current) => ({
-                ...current,
-                [activeBioLanguage]: value,
-              }));
-            }}
-            aria-required="true"
-            className="min-h-36"
-          />
-          <input type="hidden" name="bioEnglish" value={bioTranslations.en} />
+          {Object.values(Locales).map((language) => (
+            <TabsContent key={language} value={language}>
+              <div className="flex flex-col gap-3">
+                <label
+                  htmlFor={`guide-summary-${language}`}
+                  className="text-brown-900 text-sm font-semibold"
+                >
+                  {t("summary")}
+                </label>
+                <Textarea
+                  id={`guide-summary-${language}`}
+                  value={summaryTranslations[language]}
+                  onChange={(event) => {
+                    const value = event.currentTarget.value;
+                    setSummaryTranslations((current) => ({
+                      ...current,
+                      [language]: value,
+                    }));
+                  }}
+                  aria-required="true"
+                />
+                <label
+                  htmlFor={`guide-bio-${language}`}
+                  className="text-brown-900 text-sm font-semibold"
+                >
+                  {t("bio")}
+                </label>
+                <Textarea
+                  id={`guide-bio-${language}`}
+                  value={bioTranslations[language]}
+                  onChange={(event) => {
+                    const value = event.currentTarget.value;
+                    setBioTranslations((current) => ({
+                      ...current,
+                      [language]: value,
+                    }));
+                  }}
+                  aria-required="true"
+                  className="min-h-36"
+                />
+              </div>
+            </TabsContent>
+          ))}
           <input
             type="hidden"
-            name="bioHungarian"
-            value={bioTranslations.hu}
+            name="summaryEnglish"
+            value={summaryTranslations.en}
           />
-        </div>
+          <input
+            type="hidden"
+            name="summaryHungarian"
+            value={summaryTranslations.hu}
+          />
+          <input type="hidden" name="bioEnglish" value={bioTranslations.en} />
+          <input type="hidden" name="bioHungarian" value={bioTranslations.hu} />
+        </Tabs>
         <div className="flex flex-col gap-2">
           <span
             id="guide-profile-photo-label"

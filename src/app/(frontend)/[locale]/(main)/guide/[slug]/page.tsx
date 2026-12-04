@@ -3,6 +3,7 @@ import GuideContactForms from "@/_components/guide-contact-forms";
 import { Divider } from "@/components/icons";
 import { Link } from "@/i18n/routing";
 import { Locales, type LocaleType } from "@/lib/constans";
+import { getGuideSummary } from "@/lib/guide-summary";
 import { getMediaUrl } from "@/lib/media";
 import {
   getBuildingsForGuide,
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return createMetadata({
     title: guide.name,
-    description: guide.bio,
+    description: getGuideSummary(guide),
     path:
       locale === "hu" ? `/idegenvezeto/${guide.slug}` : `/guide/${guide.slug}`,
     locale,
@@ -67,6 +68,8 @@ export default async function GuideProfilePage({ params }: Props) {
   const profilePhotoUrl =
     getMediaUrl(profilePhoto, "card") || getMediaUrl(profilePhoto);
   const publicationUrl = getMediaUrl(publication);
+  const summary = guide.summary?.trim();
+  const bio = guide.bio?.trim();
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -95,7 +98,9 @@ export default async function GuideProfilePage({ params }: Props) {
           <h1 className="text-brown font-playfair-display mt-2 text-4xl font-bold">
             {guide.name}
           </h1>
-          <p className="text-brown-800 mt-4 text-lg">{guide.bio}</p>
+          {summary && summary !== bio?.replace(/\s+/g, " ") && (
+            <p className="text-brown-800 mt-4 text-lg">{summary}</p>
+          )}
           <div className="mt-6 grid gap-4 text-sm sm:grid-cols-2">
             <div>
               <p className="text-brown-700 font-semibold">{t("cities")}</p>
@@ -136,7 +141,7 @@ export default async function GuideProfilePage({ params }: Props) {
               {t("aboutTitle")}
             </h2>
             <p className="text-brown-900 mt-3 whitespace-pre-line">
-              {guide.bio}
+              {bio}
             </p>
           </section>
 

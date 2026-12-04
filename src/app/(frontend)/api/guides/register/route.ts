@@ -1,5 +1,6 @@
 import config from "@payload-config";
 import { isValidGuidePhoneNumber } from "@/lib/guide-phone-validation";
+import { getGuideSummary } from "@/lib/guide-summary";
 import { getPayload } from "payload";
 import { NextResponse } from "next/server";
 import { slugify } from "@/lib/utils";
@@ -41,6 +42,15 @@ export async function POST(request: Request) {
     const name = getRequiredText(formData, "name");
     const bioEnglish = getRequiredText(formData, "bioEnglish");
     const bioHungarian = getRequiredText(formData, "bioHungarian");
+    // Older versions of the form submitted just the two biographies.
+    const hasSummaryFields =
+      formData.has("summaryEnglish") || formData.has("summaryHungarian");
+    const summaryEnglish = hasSummaryFields
+      ? getRequiredText(formData, "summaryEnglish")
+      : getGuideSummary({ bio: bioEnglish });
+    const summaryHungarian = hasSummaryFields
+      ? getRequiredText(formData, "summaryHungarian")
+      : getGuideSummary({ bio: bioHungarian });
     const cityIdValues = formData.getAll("cities");
     const cityIds = Array.from(
       new Set(
@@ -63,6 +73,8 @@ export async function POST(request: Request) {
       !name ||
       !bioEnglish ||
       !bioHungarian ||
+      !summaryEnglish ||
+      !summaryHungarian ||
       !cityIds.length ||
       cityIds.some((id) => !Number.isInteger(id) || id <= 0) ||
       !Number.isInteger(countryId) ||
@@ -217,6 +229,7 @@ export async function POST(request: Request) {
         name,
         slug,
         profilePhoto: profilePhotoId,
+        summary: summaryHungarian,
         bio: bioHungarian,
         cities: cityIds,
         languages,
@@ -234,7 +247,7 @@ export async function POST(request: Request) {
     await payload.update({
       collection: "guides",
       id: guide.id,
-      data: { bio: bioEnglish },
+      data: { summary: summaryEnglish, bio: bioEnglish },
       // Persist the second locale on the base draft document as well as its
       // version so it is present when an admin publishes the guide.
       draft: false,

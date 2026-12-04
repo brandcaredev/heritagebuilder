@@ -38,11 +38,20 @@ export const Guides: CollectionConfig = {
       required: true,
     },
     {
-      name: "bio",
-      label: "Short introduction / bio",
+      name: "summary",
+      label: "Card summary",
       type: "textarea",
       required: true,
       localized: true,
+      admin: { description: "A short introduction shown on the guide card." },
+    },
+    {
+      name: "bio",
+      label: "Full description",
+      type: "textarea",
+      required: true,
+      localized: true,
+      admin: { description: "The full biography shown on the guide profile." },
     },
     {
       name: "cities",

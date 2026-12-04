@@ -1,6 +1,5 @@
+import LegalPage from "@/_components/legal-page";
 import type { LocaleType } from "@/lib/constans";
-import EnglishTerms from "./content/en";
-import HungarianTerms from "./content/hu";
 export const dynamic = "force-static";
 
 const TermsPage = async (props: {
@@ -8,6 +7,6 @@ const TermsPage = async (props: {
 }) => {
   const { locale } = await props.params;
 
-  return <div>{locale === "hu" ? <HungarianTerms /> : <EnglishTerms />}</div>;
+  return <LegalPage slug="terms-of-service" locale={locale} />;
 };
 export default TermsPage;

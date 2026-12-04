@@ -11,6 +11,7 @@ import { BadgeCheck, ArrowRight, Loader2, Pencil } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { getMediaUrl } from "@/lib/media";
 import { getPopulatedBuildingTypes } from "@/lib/building-type-utils";
+import { getGuideSummary } from "@/lib/guide-summary";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -507,16 +508,17 @@ export default function BuildingComponent({
                       : null;
                   const photoUrl =
                     getMediaUrl(photo, "thumbnail") || getMediaUrl(photo);
+                  const summary = getGuideSummary(guide);
 
                   return (
-                    <div key={guide.id} className="flex items-center gap-3">
+                    <div key={guide.id} className="flex items-start gap-3">
                       {photoUrl && (
                         <Image
                           src={photoUrl}
                           alt={guide.name}
                           width={64}
                           height={64}
-                          className="h-16 w-16 rounded-full object-cover"
+                          className="h-16 w-16 shrink-0 rounded-full object-cover"
                         />
                       )}
                       <div className="min-w-0 flex-1">
@@ -524,6 +526,9 @@ export default function BuildingComponent({
                           {t("building.localGuideLabel")}
                         </p>
                         <p className="text-brown-900 font-semibold">{guide.name}</p>
+                        {summary && (
+                          <p className="text-brown-800 mt-1 text-sm">{summary}</p>
+                        )}
                         <Link
                           href={{
                             pathname: "/guide/[slug]",

@@ -15,6 +15,7 @@ import * as migration_20261102_083959_location_slug_aliases from './20261102_083
 import * as migration_20261125_072522_building_types_expand from './20261125_072522_building_types_expand';
 import * as migration_20261125_082708_fix_building_types_sync_trigger from './20261125_082708_fix_building_types_sync_trigger';
 import * as migration_20261125_084649_remove_legacy_building_type from './20261125_084649_remove_legacy_building_type';
+import * as migration_20261204_075902_guide_summaries_and_legal_pages from './20261204_075902_guide_summaries_and_legal_pages';
 
 export const migrations = [
   {
@@ -101,5 +102,10 @@ export const migrations = [
     up: migration_20261125_084649_remove_legacy_building_type.up,
     down: migration_20261125_084649_remove_legacy_building_type.down,
     name: '20261125_084649_remove_legacy_building_type'
+  },
+  {
+    up: migration_20261204_075902_guide_summaries_and_legal_pages.up,
+    down: migration_20261204_075902_guide_summaries_and_legal_pages.down,
+    name: '20261204_075902_guide_summaries_and_legal_pages'
   },
 ];

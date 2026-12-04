@@ -34,6 +34,7 @@ import { GuidePublications } from "@/collections/guide-publications";
 import { Guides } from "@/collections/guides";
 import Community from "@/collections/globals/community";
 import Description from "@/collections/globals/description";
+import { CookiesPolicy, TermsOfService } from "@/collections/globals/legal-pages";
 import { aiGenerateEndpoint } from "@/endpoints/ai/generate";
 import {
   aiGenerateMissingBuildingsEndpoint,
@@ -69,8 +70,7 @@ export default buildConfig({
     GuidePublications,
   ],
 
-  // Add globals array with AboutUs
-  globals: [AboutUs, Community, Description],
+  globals: [AboutUs, Community, Description, CookiesPolicy, TermsOfService],
 
   // Your Payload secret - should be a complex and secure string, unguessable
   secret: env.PAYLOAD_SECRET || "",

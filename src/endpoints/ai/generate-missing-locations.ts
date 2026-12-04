@@ -42,7 +42,7 @@ const jsonResponse = (body: unknown, init?: ResponseInit): Response =>
 type RateLimitState = { windowStartMs: number; count: number };
 const rateLimitsByUser = new Map<string, RateLimitState>();
 
-const DEFAULT_OPENAI_MODEL = "gpt-5.4";
+const DEFAULT_OPENAI_MODEL = "gpt-6.2-sol";
 const MIN_AI_TIMEOUT_MS = 180_000;
 const MAX_PROPOSALS_PER_RUN = 5;
 const SELECTION_MAX_OUTPUT_TOKENS = 1_500;
