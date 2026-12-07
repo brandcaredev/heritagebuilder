@@ -1,4 +1,5 @@
 import { authenticatedOrPublished } from "@/access/authenticatesOrPublished";
+import { buildingImportEndpoint } from "@/endpoints/building-import";
 import { checkSlugUniqueness } from "@/hooks/slug-uniqueness";
 import { formatSlug } from "@/lib/utils";
 import { revalidateTag } from "next/cache";
@@ -11,6 +12,7 @@ import { recordBuildingSlugAlias } from "./hooks/recordSlugAlias";
 
 export const Buildings: CollectionConfig = {
   slug: "buildings",
+  endpoints: [buildingImportEndpoint],
   fields: [
     {
       name: "name",
@@ -250,6 +252,9 @@ export const Buildings: CollectionConfig = {
   ],
   admin: {
     useAsTitle: "name",
+    components: {
+      beforeList: ["@/components/payload/building-import/BuildingImport"],
+    },
     defaultColumns: [
       "id",
       "slug",
@@ -277,7 +282,7 @@ export const Buildings: CollectionConfig = {
         const { doc, context, previousDoc } = args;
         delete context.imageIds;
         await approvalEmail(args);
-        await newBuildingEmail(args);
+        if (!context.buildingWorkbookImport) await newBuildingEmail(args);
         if (doc._status === "draft" && previousDoc?._status !== "published") {
           return;
         }

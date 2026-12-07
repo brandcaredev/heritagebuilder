@@ -1,0 +1,3 @@
+First, logging in. Type in your email, then click Send code. A welcome message appears, and you are in.
+
+Second, your documents. Click Documents in the menu at the top, and the list opens.

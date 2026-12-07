@@ -1,0 +1,24 @@
+{
+  "settings": { "viewport": [1600, 900], "scale": 2 },
+  "takes": {
+    "login": {
+      "url": "demo.html",
+      "waitFor": "#email",
+      "from": "First, logging in",
+      "steps": [
+        ["Type in your email", "type", "#email", { "text": "alex@example.com", "delay": 50 }],
+        ["then click Send", "click", "#send", { "zoom": true }],
+        ["A welcome message", "hover", "#welcome", {}]
+      ]
+    },
+    "docs": {
+      "url": "demo.html#in",
+      "waitFor": "#welcome",
+      "from": "Second, your documents",
+      "steps": [
+        ["Click Documents", "click", "#nav-docs", { "zoom": true }],
+        ["the list opens", "hover", "#list", {}]
+      ]
+    }
+  }
+}
