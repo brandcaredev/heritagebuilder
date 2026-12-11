@@ -11,6 +11,7 @@ import {
 import { Link } from "@/i18n/routing";
 import { getMediaUrl } from "@/lib/media";
 import { getPopulatedBuildingTypes } from "@/lib/building-type-utils";
+import { mapSearchCountryCodes } from "@/lib/map-countries";
 import L, { type MarkerCluster } from "leaflet";
 import { GeoSearchControl, OpenStreetMapProvider } from "leaflet-geosearch";
 import Image from "next/image";
@@ -39,20 +40,11 @@ class BuildingsAndLocationProvider extends OpenStreetMapProvider {
   private buildings: Building[];
   private locationProvider: OpenStreetMapProvider;
 
-  constructor(options: { buildings: Building[]; params?: any }) {
-    super({
-      params: {
-        countrycodes: "RO,RS,UA,SK",
-        ...options.params,
-      },
-    });
-    this.buildings = options.buildings;
-    this.locationProvider = new OpenStreetMapProvider({
-      params: {
-        countrycodes: "RO,RS,UA,SK",
-        ...options.params,
-      },
-    });
+  constructor(buildings: Building[]) {
+    const options = { params: { countrycodes: mapSearchCountryCodes } };
+    super(options);
+    this.buildings = buildings;
+    this.locationProvider = new OpenStreetMapProvider(options);
   }
 
   async search(options: { query: string }): Promise<SearchResult[]> {
@@ -125,12 +117,7 @@ const BuildingsMap = ({
 
     useEffect(() => {
       const searchControl = new GeoSearchControl({
-        provider: new BuildingsAndLocationProvider({
-          buildings,
-          params: {
-            countrycodes: "RO,RS,UA,SK",
-          },
-        }),
+        provider: new BuildingsAndLocationProvider(buildings),
         style: "bar",
         showMarker: false,
         retainZoomLevel: false,

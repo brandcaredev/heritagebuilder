@@ -1,4 +1,5 @@
 import { MapPinIcon } from "@/components/icons/leaflet-icons";
+import { mapSearchCountryCodes } from "@/lib/map-countries";
 import { GeoSearchControl, OpenStreetMapProvider } from "leaflet-geosearch";
 import { useEffect } from "react";
 import { MapContainer, Marker, TileLayer, useMapEvents } from "react-leaflet";
@@ -20,7 +21,7 @@ const CustomPositionMap = ({
       const searchControl = new GeoSearchControl({
         provider: new OpenStreetMapProvider({
           params: {
-            countrycodes: "RO,RS,UA,SK",
+            countrycodes: mapSearchCountryCodes,
           },
         }),
         style: "bar",

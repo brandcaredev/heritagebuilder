@@ -208,7 +208,9 @@ const isValidLocationPoint = (value: unknown): value is LocationPoint =>
   value[1] >= -180 &&
   value[1] <= 180;
 
-const toLocationPoint = (result: GeocodingResult): LocationPoint | undefined => {
+const toLocationPoint = (
+  result: GeocodingResult,
+): LocationPoint | undefined => {
   const lat = Number(result.lat);
   const lng = Number(result.lon);
 
@@ -229,7 +231,9 @@ const toLocationPointFromModelPosition = (
   return isValidLocationPoint(point) ? point : undefined;
 };
 
-const geocodeLocation = async (query: string): Promise<LocationPoint | undefined> => {
+const geocodeLocation = async (
+  query: string,
+): Promise<LocationPoint | undefined> => {
   const trimmedQuery = query.trim();
   if (!trimmedQuery) return undefined;
 
@@ -412,6 +416,7 @@ const getCountyOptionCountryCode = (
   if (option.value.startsWith("RO-")) return "RO";
   if (option.value.startsWith("RS-")) return "RS";
   if (option.value.startsWith("SK")) return "SK";
+  if (option.value.startsWith("HU")) return "HU";
   if (
     option.label.endsWith("Oblast") ||
     option.value === "kiev" ||
@@ -1415,7 +1420,7 @@ const buildCityDescriptionPrompt = (args: {
       "3. Generate records only for these exact selected names. Do not add, remove, replace, merge, split, translate into a different entity, or reorder entity names.",
       "4. The output entities must correspond exactly to the provided selected names.",
       "5. The selected names may be cities, towns, villages, or other small settlements. Keep the same entity type as implied by each selected name.",
-      "6. If reliable coordinates are available, set `position` as `{ \"lat\": latitude, \"lng\": longitude }`.",
+      '6. If reliable coordinates are available, set `position` as `{ "lat": latitude, "lng": longitude }`.',
       "7. If reliable coordinates are not available, set `position` to `null`.",
       "8. Return valid JSON only.",
     ],
@@ -1502,7 +1507,7 @@ const buildBuildingDescriptionPrompt = (args: {
       "4. The output entities must correspond exactly to the provided selected names.",
       "5. Choose the most appropriate existing building type for each building and set `buildingTypeId` to that exact id from `building_types`.",
       "6. Do not invent new building types or ids.",
-      "7. If reliable coordinates are available, set `position` as `{ \"lat\": latitude, \"lng\": longitude }`.",
+      '7. If reliable coordinates are available, set `position` as `{ "lat": latitude, "lng": longitude }`.',
       "8. If reliable coordinates are not available, set `position` to `null`.",
       "9. Return valid JSON only.",
     ],

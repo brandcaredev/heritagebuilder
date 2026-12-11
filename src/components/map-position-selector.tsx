@@ -1,4 +1,8 @@
 "use client";
+import {
+  mapSearchCountryCodes,
+  supportedMapCountryCodes,
+} from "@/lib/map-countries";
 import { useMutation } from "@tanstack/react-query";
 import { type LatLng } from "leaflet";
 import { GeoSearchControl, OpenStreetMapProvider } from "leaflet-geosearch";
@@ -23,7 +27,7 @@ type LocationData = {
   type: string;
   importance: number;
   icon: string;
-  address: {
+  address?: {
     city?: string;
     village?: string;
     state_district: string;
@@ -102,18 +106,16 @@ const MapPositionSelector = ({
             { position: e.latlng, lang: "en" },
             {
               onSuccess: (data) => {
+                const countryCode = data.address?.country_code;
                 if (
                   data.error ||
-                  (data.address.country_code !== "ro" &&
-                    data.address.country_code !== "rs" &&
-                    data.address.country_code !== "ua" &&
-                    data.address.country_code !== "hu" &&
-                    data.address.country_code !== "sk")
+                  !countryCode ||
+                  !supportedMapCountryCodes.includes(countryCode)
                 ) {
                   toast.error(t("map.invalidCountry"));
                   return;
                 }
-                setCountry(data.address.country_code);
+                setCountry(countryCode);
                 setLat(e.latlng.lat.toFixed(6));
                 setLng(e.latlng.lng.toFixed(6));
                 setPosition([e.latlng.lat, e.latlng.lng]);
@@ -133,7 +135,7 @@ const MapPositionSelector = ({
       const searchControl = new GeoSearchControl({
         provider: new OpenStreetMapProvider({
           params: {
-            countrycodes: "RO,RS,UA,SK",
+            countrycodes: mapSearchCountryCodes,
           },
         }),
         style: "bar",
