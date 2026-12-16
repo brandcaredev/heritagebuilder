@@ -65,7 +65,11 @@ export const useSectionNavigation = ({
     return defaultActiveId ?? null;
   }, [defaultActiveId, sections, summaryId]);
 
-  const [openSections, setOpenSections] = useState<string[]>([]);
+  const accordionSectionIds = useMemo(
+    () => sections.filter(({ level }) => level > 1).map(({ id }) => id),
+    [sections],
+  );
+  const [openSections, setOpenSections] = useState(accordionSectionIds);
   const [activeTocItem, setActiveTocItem] = useState<string | null>(
     initialActiveId,
   );
@@ -165,17 +169,8 @@ export const useSectionNavigation = ({
   );
 
   useEffect(() => {
-    if (!sections.length) {
-      setControlledOpenSections([]);
-      setActiveTocItem(summaryId ?? defaultActiveId ?? null);
-      return;
-    }
-
-    const allAccordionSections = sections
-      .filter((section) => section.level > 1)
-      .map((section) => section.id);
-    setControlledOpenSections(allAccordionSections);
-  }, [defaultActiveId, sections, setControlledOpenSections, summaryId]);
+    setControlledOpenSections(accordionSectionIds);
+  }, [accordionSectionIds, setControlledOpenSections]);
 
   const handleScrollToSection = useCallback((sectionId: string) => {
     const containerEl = containerRef.current;

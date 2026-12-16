@@ -8,13 +8,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/_next/static/", "/media/"],
         disallow: ["/admin", "/api/", "/_next/", "/payload/", "/*.json$"],
-      },
-      // Allow search engines to crawl media files
-      {
-        userAgent: "*",
-        allow: "/media/",
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

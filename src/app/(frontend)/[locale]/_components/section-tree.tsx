@@ -194,6 +194,7 @@ type SectionTreeProps<T> = {
   renderSectionContent: (section: SectionTreeItem<T>) => ReactNode;
   renderTriggerContent?: (section: SectionTreeItem<T>) => ReactNode;
   sections: SectionTreeItem<T>[];
+  showFullContent?: boolean;
 };
 
 const SectionTree = <T,>({
@@ -203,6 +204,7 @@ const SectionTree = <T,>({
   renderSectionContent,
   renderTriggerContent,
   sections,
+  showFullContent = false,
 }: SectionTreeProps<T>) => {
   const t = useTranslations("common");
   const [expandedSections, setExpandedSections] = useState<
@@ -224,6 +226,10 @@ const SectionTree = <T,>({
     let accordionGroupIndex = 0;
 
     function renderSectionBody(section: SectionTreeItem<T>): ReactNode {
+      if (showFullContent) {
+        return renderSectionContent(section);
+      }
+
       if (hasLexicalNodes(section)) {
         const plainText = extractPlainTextFromLexicalNodes(section.nodes);
         const preview = truncateToWordCount(plainText, PREVIEW_WORD_LIMIT);
@@ -397,6 +403,7 @@ const SectionTree = <T,>({
     expandedSections,
     renderSectionContent,
     renderTriggerContent,
+    showFullContent,
     t,
   ]);
 

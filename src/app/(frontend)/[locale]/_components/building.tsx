@@ -476,6 +476,7 @@ export default function BuildingComponent({
             onSectionInteraction={handleSectionInteraction}
             renderSectionContent={renderSectionContent}
             renderTriggerContent={renderTriggerContent}
+            showFullContent
           />
         </div>
         <div className="flex flex-col gap-4 lg:w-[360px]">
