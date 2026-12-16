@@ -14,12 +14,12 @@
     "credits": "Közreműködők",
     "contributedBy": "Közreműködött",
     "by": "szerző",
-    "localGuideTitle": "Helyi idegenvezető",
-    "localGuideLabel": "A helyszín helyi idegenvezetője",
+    "localGuideTitle": "Helyi értékőr",
+    "localGuideLabel": "A helyszín helyi értékőre",
     "viewGuide": "Teljes profil megtekintése"
   },
   "guide": {
-    "verified": "Ellenőrzött helyi idegenvezető",
+    "verified": "Ellenőrzött helyi értékőr",
     "name": "Név",
     "profilePhoto": "Profilkép",
     "summary": "Rövid bemutatkozás a kártyán",
@@ -29,13 +29,13 @@
     "phone": "Telefonszám",
     "email": "Email cím",
     "publication": "PDF kiadvány (opcionális)",
-    "aboutTitle": "Az idegenvezetőről",
+    "aboutTitle": "A helyi értékőrről",
     "buildingsTitle": "Kapcsolódó épületek",
-    "noBuildings": "Ehhez az idegenvezetőhöz még nem tartozik épület.",
+    "noBuildings": "Ehhez a helyi értékőrhöz még nem kapcsolódik épület.",
     "publicationTitle": "Kiadvány",
     "downloadPublication": "PDF kiadvány letöltése",
     "registration": {
-      "title": "Regisztráció helyi idegenvezetőként",
+      "title": "Jelentkezés helyi értékőrnek",
       "description": "Hozzon létre profilt a Heritage Builder csapata számára ellenőrzésre. Profilja csak jóváhagyás után jelenik meg nyilvánosan.",
       "nameRequired": "Kérjük, adja meg a nevét.",
       "emailInvalid": "Kérjük, adjon meg érvényes e-mail-címet.",
@@ -77,7 +77,7 @@
       "error": "Nem sikerült beküldeni a profilt. Kérjük, próbálja újra."
     },
     "form": {
-      "contactTitle": "Kapcsolatfelvétel az idegenvezetővel",
+      "contactTitle": "Kapcsolatfelvétel a helyi értékőrrel",
       "bookingTitle": "Túra kérése",
       "name": "Az Ön neve",
       "email": "Az Ön email címe",
@@ -91,8 +91,8 @@
       "sending": "Küldés...",
       "send": "Üzenet küldése",
       "requestTour": "Túrakérés küldése",
-      "contactSuccess": "Üzenetét elküldtük az idegenvezetőnek.",
-      "bookingSuccess": "Túrakérését elküldtük az idegenvezetőnek.",
+      "contactSuccess": "Üzenetét elküldtük a helyi értékőrnek.",
+      "bookingSuccess": "Túrakérését elküldtük a helyi értékőrnek.",
       "error": "Nem sikerült elküldeni a kérést. Kérjük, próbálja újra."
     }
   },
@@ -316,7 +316,7 @@
     "legal": "Jogi",
     "termsOfService": "Szolgáltatási feltételek",
     "cookiesPolicy": "Süti szabályzat",
-    "becomeGuide": "Legyen helyi idegenvezető"
+    "becomeGuide": "Legyen Ön is helyi értékőr"
   },
   "cookies": {
     "consentMessage": "Ez a weboldal szükséges sütiket használ az oldal megfelelő működésének biztosításához. Ezek a sütik elengedhetetlenek az alapvető weboldal funkciókhoz.",

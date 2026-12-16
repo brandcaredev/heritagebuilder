@@ -14,12 +14,12 @@
     "credits": "Credits",
     "contributedBy": "Contributed by",
     "by": "by",
-    "localGuideTitle": "Local guide",
-    "localGuideLabel": "Local guide for this location",
+    "localGuideTitle": "Local Heritage Keeper",
+    "localGuideLabel": "Local Heritage Keeper for this location",
     "viewGuide": "View full profile"
   },
   "guide": {
-    "verified": "Verified local guide",
+    "verified": "Verified Local Heritage Keeper",
     "name": "Name",
     "profilePhoto": "Profile photo",
     "summary": "Card summary",
@@ -29,13 +29,13 @@
     "phone": "Phone number",
     "email": "Email address",
     "publication": "PDF publication (optional)",
-    "aboutTitle": "About this guide",
+    "aboutTitle": "About this Local Heritage Keeper",
     "buildingsTitle": "Associated buildings",
-    "noBuildings": "No buildings have been associated with this guide yet.",
+    "noBuildings": "No buildings are associated with this Local Heritage Keeper yet.",
     "publicationTitle": "Publication",
     "downloadPublication": "Download PDF publication",
     "registration": {
-      "title": "Become a local guide",
+      "title": "Become a Local Heritage Keeper",
       "description": "Create a profile for review by the Heritage Builder team. Your profile will only become public after it has been approved.",
       "nameRequired": "Please enter your name.",
       "emailInvalid": "Please enter a valid email address.",
@@ -77,7 +77,7 @@
       "error": "We could not submit your profile. Please try again."
     },
     "form": {
-      "contactTitle": "Contact this guide",
+      "contactTitle": "Contact the Local Heritage Keeper",
       "bookingTitle": "Request a tour",
       "name": "Your name",
       "email": "Your email",
@@ -91,8 +91,8 @@
       "sending": "Sending...",
       "send": "Send message",
       "requestTour": "Send tour request",
-      "contactSuccess": "Your message was sent to the guide.",
-      "bookingSuccess": "Your tour request was sent to the guide.",
+      "contactSuccess": "Your message has been sent to the Local Heritage Keeper.",
+      "bookingSuccess": "Your tour request has been sent to the Local Heritage Keeper.",
       "error": "We could not send your request. Please try again."
     }
   },
@@ -319,7 +319,7 @@
     "legal": "Legal",
     "termsOfService": "Terms of service",
     "cookiesPolicy": "Cookies Policy",
-    "becomeGuide": "Become a local guide"
+    "becomeGuide": "Become a Local Heritage Keeper"
   },
   "cookies": {
     "consentMessage": "This website uses necessary cookies to ensure the site functions properly. These cookies are essential for basic website features.",
