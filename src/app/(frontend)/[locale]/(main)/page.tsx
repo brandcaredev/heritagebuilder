@@ -1,9 +1,9 @@
+import { getLocalizedParams } from "@/i18n/route-params";
 import { Divider } from "@/components/icons";
 import { WebsiteStructuredData } from "@/components/structured-data";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/i18n/routing";
-import type { LocaleType } from "@/lib/constans";
 import { getMediaUrl } from "@/lib/media";
 import { getBuildings } from "@/lib/queries/building";
 import { getBuildingTypes } from "@/lib/queries/building-type";
@@ -22,7 +22,7 @@ import Newsletter from "@/_components/newsletter";
 import VideoCarousel from "@/_components/video-carousel";
 
 type Props = {
-  params: Promise<{ locale: LocaleType }>;
+  params: Promise<{ locale: string }>;
 };
 
 const payload = await getPayload({ config });
@@ -31,7 +31,7 @@ export const generateMetadata = async (
   { params }: Props,
   parent: ResolvingMetadata,
 ): Promise<Metadata> => {
-  const { locale } = await params;
+  const { locale } = await getLocalizedParams(params);
   const t = await getTranslations();
   const title = (await parent).title || "Heritage Builder";
 
@@ -44,7 +44,7 @@ export const generateMetadata = async (
 };
 
 const MainPage = async (props: Props) => {
-  const params = await props.params;
+  const params = await getLocalizedParams(props.params);
   const { locale } = params;
   const t = await getTranslations();
 

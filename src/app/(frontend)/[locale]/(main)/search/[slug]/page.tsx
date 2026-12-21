@@ -1,4 +1,4 @@
-import { LocaleType } from "@/lib/constans";
+import { getLocalizedParams } from "@/i18n/route-params";
 import { searchBuildings } from "@/lib/queries/building";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/_components/breadcrumbs";
@@ -10,9 +10,9 @@ import { Building } from "payload-types";
 //TODO
 const SearchPage = async (props: {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
-  params: Promise<{ slug: string; locale: LocaleType }>;
+  params: Promise<{ slug: string; locale: string }>;
 }) => {
-  const params = await props.params;
+  const params = await getLocalizedParams(props.params);
   const { slug, locale } = params;
   const searchParams = await props.searchParams;
   if (!slug) return notFound();

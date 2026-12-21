@@ -1,3 +1,4 @@
+import { getLocalizedParams } from "@/i18n/route-params";
 import Breadcrumbs from "@/_components/breadcrumbs";
 import GuideContactForms from "@/_components/guide-contact-forms";
 import { Divider } from "@/components/icons";
@@ -19,7 +20,7 @@ import type { City, Guide } from "payload-types";
 import { getTranslations } from "next-intl/server";
 
 type Props = {
-  params: Promise<{ slug: string; locale: LocaleType }>;
+  params: Promise<{ slug: string; locale: string }>;
 };
 
 export const generateStaticParams = async () => {
@@ -32,7 +33,7 @@ export const generateStaticParams = async () => {
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, slug } = await params;
+  const { locale, slug } = await getLocalizedParams(params);
   const guide = await getGuideBySlug(locale, slug);
   if (!guide) return {};
 
@@ -51,7 +52,7 @@ const getMedia = (value: Guide["profilePhoto"] | Guide["publication"]) =>
   typeof value === "object" && value !== null ? value : null;
 
 export default async function GuideProfilePage({ params }: Props) {
-  const { locale, slug } = await params;
+  const { locale, slug } = await getLocalizedParams(params);
   const guide = await getGuideBySlug(locale, slug);
   if (!guide) return notFound();
 

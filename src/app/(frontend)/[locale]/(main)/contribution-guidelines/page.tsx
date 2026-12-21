@@ -1,6 +1,6 @@
+import { getLocalizedParams } from "@/i18n/route-params";
 import BuildingList from "@/_components/building-list";
 import RichText from "@/_components/richtext";
-import type { LocaleType } from "@/lib/constans";
 import { getBuildingTypes } from "@/lib/queries/building-type";
 import { getBuildings } from "@/lib/queries/building";
 import { getTranslations } from "next-intl/server";
@@ -8,11 +8,11 @@ import { Divider } from "@/components/icons/divider";
 import { getCommunityContent } from "@/lib/queries/community";
 
 type Props = {
-  params: Promise<{ locale: LocaleType }>;
+  params: Promise<{ locale: string }>;
 };
 
 const CommunityPage = async (props: Props) => {
-  const { locale } = await props.params;
+  const { locale } = await getLocalizedParams(props.params);
   const t = await getTranslations();
   const communityContent = await getCommunityContent(locale);
   const [buildingTypes, buildings] = await Promise.all([

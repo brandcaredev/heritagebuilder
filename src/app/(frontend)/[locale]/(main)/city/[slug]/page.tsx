@@ -1,3 +1,4 @@
+import { getLocalizedParams } from "@/i18n/route-params";
 import Breadcrumbs from "@/_components/breadcrumbs";
 import { Divider } from "@/components/icons";
 import { Locales, LocaleType } from "@/lib/constans";
@@ -21,7 +22,7 @@ import { createClient } from "@/supabase/server";
 
 type Props = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
-  params: Promise<{ slug: string; locale: LocaleType }>;
+  params: Promise<{ slug: string; locale: string }>;
 };
 
 export const generateStaticParams = async () => {
@@ -42,7 +43,7 @@ export const generateStaticParams = async () => {
 export const generateMetadata = async ({
   params,
 }: Props): Promise<Metadata> => {
-  const { locale, slug } = await params;
+  const { locale, slug } = await getLocalizedParams(params);
   const city = await getCityBySlug(locale, slug);
   if (!city) return {};
 
@@ -61,7 +62,7 @@ export const generateMetadata = async ({
 };
 
 const CityPage = async (props: Props) => {
-  const params = await props.params;
+  const params = await getLocalizedParams(props.params);
   const { slug, locale } = params;
   const searchParams = await props.searchParams;
   const t = await getTranslations();

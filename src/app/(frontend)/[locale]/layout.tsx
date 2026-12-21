@@ -1,6 +1,6 @@
 import { CookieConsentBanner } from "@/components/cookie-consent-banner";
 import Script from "next/script";
-import { routing } from "@/i18n/routing";
+import { getLocalizedParams } from "@/i18n/route-params";
 import IconLight from "@/public/hb-white.png";
 import IconDark from "@/public/hb.png";
 import "@/styles/embla.css";
@@ -12,7 +12,6 @@ import { type Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
-import { notFound } from "next/navigation";
 import { Toaster } from "sonner";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -54,16 +53,9 @@ export default async function FrontendLayout(
     params: Promise<{ locale: string }>;
   }>,
 ) {
-  const params = await props.params;
-
-  const { locale } = params;
+  const { locale } = await getLocalizedParams(props.params);
 
   const { children } = props;
-
-  // Ensure that the incoming `locale` is valid
-  if (!routing.locales.includes(locale)) {
-    notFound();
-  }
 
   // Make the locale available without reading request headers during static
   // generation of locale-prefixed pages.

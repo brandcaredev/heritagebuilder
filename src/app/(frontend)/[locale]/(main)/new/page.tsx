@@ -1,12 +1,12 @@
+import { getLocalizedParams } from "@/i18n/route-params";
 import NewBuildingForm from "@/_components/new-building";
-import { LocaleType } from "@/lib/constans";
 import { getBuildingTypes } from "@/lib/queries/building-type";
 import { getCountriesCodes } from "@/lib/queries/country";
 
 export default async function NewBuilding(props: {
-  params: Promise<{ locale: LocaleType }>;
+  params: Promise<{ locale: string }>;
 }) {
-  const params = await props.params;
+  const params = await getLocalizedParams(props.params);
 
   const { locale } = params;
 

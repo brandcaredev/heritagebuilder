@@ -1,11 +1,11 @@
+import { getLocalizedParams } from "@/i18n/route-params";
 import LegalPage from "@/_components/legal-page";
-import type { LocaleType } from "@/lib/constans";
 export const dynamic = "force-static";
 
 const TermsPage = async (props: {
-  params: Promise<{ locale: LocaleType }>;
+  params: Promise<{ locale: string }>;
 }) => {
-  const { locale } = await props.params;
+  const { locale } = await getLocalizedParams(props.params);
 
   return <LegalPage slug="terms-of-service" locale={locale} />;
 };

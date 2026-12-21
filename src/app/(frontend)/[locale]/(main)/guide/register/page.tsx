@@ -1,3 +1,4 @@
+import { getLocalizedParams } from "@/i18n/route-params";
 import GuideRegistrationForm from "@/_components/guide-registration-form";
 import Breadcrumbs from "@/_components/breadcrumbs";
 import { Divider } from "@/components/icons";
@@ -7,7 +8,6 @@ import {
   getGuideCityOptions,
   getGuideCountryOptions,
 } from "@/lib/queries/guide";
-import type { LocaleType } from "@/lib/constans";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("guide");
@@ -17,9 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function GuideRegistrationPage({
   params,
 }: {
-  params: Promise<{ locale: LocaleType }>;
+  params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+  const { locale } = await getLocalizedParams(params);
   const [cities, countries, t] = await Promise.all([
     getGuideCityOptions(locale),
     getGuideCountryOptions(locale),

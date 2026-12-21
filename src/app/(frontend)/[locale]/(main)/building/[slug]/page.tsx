@@ -1,3 +1,4 @@
+import { getLocalizedParams } from "@/i18n/route-params";
 import Breadcrumbs from "@/_components/breadcrumbs";
 import BuildingComponent from "@/_components/building";
 import { Divider } from "@/components/icons";
@@ -15,13 +16,13 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Media } from "payload-types";
 
 type Props = {
-  params: Promise<{ slug: string; locale: LocaleType }>;
+  params: Promise<{ slug: string; locale: string }>;
 };
 
 export const generateMetadata = async ({
   params,
 }: Props): Promise<Metadata> => {
-  const { locale, slug } = await params;
+  const { locale, slug } = await getLocalizedParams(params);
   const building = await getBuildingBySlug(locale, slug);
   if (!building) return {};
 
@@ -55,7 +56,7 @@ export const generateStaticParams = async () => {
 };
 
 export default async function BuildingPage(props: Props) {
-  const params = await props.params;
+  const params = await getLocalizedParams(props.params);
 
   const { slug, locale } = params;
 

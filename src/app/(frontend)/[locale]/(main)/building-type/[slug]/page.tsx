@@ -1,3 +1,4 @@
+import { getLocalizedParams } from "@/i18n/route-params";
 import { Locales, LocaleType } from "@/lib/constans";
 import { getBuildingsByFilter } from "@/lib/queries/building";
 import {
@@ -13,7 +14,7 @@ import { Metadata } from "next";
 
 type Props = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
-  params: Promise<{ slug: string; locale: LocaleType }>;
+  params: Promise<{ slug: string; locale: string }>;
 };
 
 export const generateStaticParams = async () => {
@@ -34,7 +35,7 @@ export const generateStaticParams = async () => {
 export const generateMetadata = async ({
   params,
 }: Props): Promise<Metadata> => {
-  const { locale, slug } = await params;
+  const { locale, slug } = await getLocalizedParams(params);
   const buildingType = await getBuildingTypeBySlug(locale, slug);
   if (!buildingType) return {};
   return {
@@ -43,7 +44,7 @@ export const generateMetadata = async ({
 };
 
 const BuildingTypePage = async (props: Props) => {
-  const params = await props.params;
+  const params = await getLocalizedParams(props.params);
   const searchParams = await props.searchParams;
 
   const { slug, locale } = params;
