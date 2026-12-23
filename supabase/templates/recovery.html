@@ -8,19 +8,16 @@
     .container { max-width: 500px; margin: 0 auto; background: #ffffff; padding: 40px; border-radius: 8px; border: 1px solid #e0dcd3; }
     h2 { color: #4a3e35; font-size: 24px; margin-top: 0; }
     p { font-size: 16px; line-height: 1.5; color: #5c5043; }
-    .button { display: inline-block; padding: 12px 24px; background-color: #4a5c3e; color: #ffffff !important; text-decoration: none; border-radius: 4px; font-weight: bold; margin-top: 20px; }
+    .code { display: block; font-size: 32px; font-weight: bold; text-align: center; letter-spacing: 6px; background-color: #e8eee2; color: #2c2520; padding: 18px; border-radius: 6px; margin: 20px 0; }
     .footer { margin-top: 40px; font-size: 12px; color: #8c7e6e; border-top: 1px solid #e0dcd3; padding-top: 20px; }
   </style>
 </head>
 <body>
   <div class="container">
     <h2>Jelszó visszaállítása</h2>
-    <p>Kérjük, kattintson az alábbi gombra az új jelszó megadásához:</p>
-    <p>
-      <a href="{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=recovery" class="button">Jelszó visszaállítása</a>
-    </p>
-    <p>Ha a fenti gomb nem működik, másolja be az alábbi linket a böngészőjébe:</p>
-    <p style="word-break: break-all;"><a href="{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=recovery" style="color: #4a5c3e;">{{ .RedirectTo }}&amp;token_hash={{ .TokenHash }}&amp;type=recovery</a></p>
+    <p>A jelszó visszaállításához írja be az alábbi egyszer használatos kódot a HeritageBuilder felületén.</p>
+    <p class="code" style="font-size: 32px; font-weight: bold; letter-spacing: 6px; text-align: center;" aria-label="Jelszó-visszaállító kód">{{ .Token }}</p>
+    <p>A kód csak egyszer használható fel. Kérjük, ne ossza meg másokkal.</p>
     <div class="footer">
       Ezt az e-mailt a HeritageBuilder küldte. Ha nem Ön kezdeményezte a jelszó visszaállítását, hagyja figyelmen kívül ezt a levelet.
     </div>

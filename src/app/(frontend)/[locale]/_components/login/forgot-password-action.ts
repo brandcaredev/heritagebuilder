@@ -15,7 +15,8 @@ function getSafeLocale(locale: string): LocaleType {
 
 export async function requestPasswordReset(data: FormData, locale: string) {
   const formData = Object.fromEntries(data);
-  const { success, data: parsedData } = forgotPasswordSchema.safeParse(formData);
+  const { success, data: parsedData } =
+    forgotPasswordSchema.safeParse(formData);
 
   if (!success) {
     return {
@@ -46,8 +47,7 @@ export async function requestPasswordReset(data: FormData, locale: string) {
 
   // Avoid leaking whether the email exists
   return {
-    message: "If an account exists for that email, we've sent a reset link.",
+    message: "If an account exists for that email, we've sent a reset code.",
     isSuccess: true,
   };
 }
-

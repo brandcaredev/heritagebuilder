@@ -24,9 +24,15 @@ const LoginSignupDialog = ({
             goToForgotPassword={() => setActiveDialog("forgot-password")}
           />
         ) : activeDialog === "register" ? (
-          <Register switchDialog={() => setActiveDialog("login")} />
+          <Register
+            switchDialog={() => setActiveDialog("login")}
+            closeDialog={() => setOpen(false)}
+          />
         ) : (
-          <ForgotPassword backToLogin={() => setActiveDialog("login")} />
+          <ForgotPassword
+            backToLogin={() => setActiveDialog("login")}
+            closeDialog={() => setOpen(false)}
+          />
         )}
       </DialogContent>
     </Dialog>

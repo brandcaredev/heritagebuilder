@@ -21,7 +21,7 @@ export async function signUpWithEmail(data: FormData, locale: string) {
   const supabase = await createClient();
   const safeLocale = getSafeLocale(locale);
 
-  const { error } = await supabase.auth.signUp({
+  const { data: authData, error } = await supabase.auth.signUp({
     email: parsedData.email,
     password: parsedData.password,
     options: {
@@ -39,6 +39,7 @@ export async function signUpWithEmail(data: FormData, locale: string) {
   return {
     message: "Signed up successfully!",
     isSuccess: true,
+    user: authData.session ? authData.user : null,
   };
 }
 

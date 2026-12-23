@@ -13,19 +13,25 @@ import { toast } from "sonner";
 import type { z } from "zod";
 import { requestPasswordReset } from "./forgot-password-action";
 import { forgotPasswordSchema } from "./forgot-password-schema";
+import { useRouter } from "@/i18n/routing";
+import { getQueryClient } from "@/trpc/react";
+import EmailCodeForm from "../email-code-form";
 import { CastleIcon } from "@/components/icons/castle-icon";
 
 type ForgotPasswordValues = z.infer<typeof forgotPasswordSchema>;
 
 export default function ForgotPassword({
   backToLogin,
+  closeDialog,
 }: {
   backToLogin: () => void;
+  closeDialog: () => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
-  const [sent, setSent] = useState(false);
+  const [email, setEmail] = useState("");
 
   const {
     register,
@@ -48,7 +54,7 @@ export default function ForgotPassword({
       }
 
       toast.success(t("auth.resetEmailSent"));
-      setSent(true);
+      setEmail(data.email);
     } catch {
       toast.error(t("toast.loginError"));
     } finally {
@@ -56,7 +62,7 @@ export default function ForgotPassword({
     }
   }
 
-  if (sent) {
+  if (email) {
     return (
       <>
         <DialogHeader>
@@ -68,13 +74,22 @@ export default function ForgotPassword({
           </DialogTitle>
         </DialogHeader>
         <p className="text-brown-900 text-center">{t("auth.resetEmailSent")}</p>
-        <Button
-          variant="outline"
-          onClick={backToLogin}
-          className="w-full"
-        >
-          {t("auth.backToLogin")}
-        </Button>
+        <EmailCodeForm
+          email={email}
+          flow="recovery"
+          onVerified={(user) => {
+            getQueryClient().setQueryData(["user"], { user });
+            closeDialog();
+            router.push("/reset-password");
+            router.refresh();
+          }}
+          onResend={() => {
+            const formData = new FormData();
+            formData.append("email", email);
+            return requestPasswordReset(formData, locale);
+          }}
+          backToLogin={backToLogin}
+        />
       </>
     );
   }
@@ -88,7 +103,7 @@ export default function ForgotPassword({
             {t("auth.resetPassword")}
           </p>
           <p className="text-muted-foreground px-8 text-center text-xs font-medium">
-            {t("auth.sendResetLink").toUpperCase()}
+            {t("auth.sendResetCode").toUpperCase()}
           </p>
         </DialogTitle>
       </DialogHeader>
@@ -117,7 +132,7 @@ export default function ForgotPassword({
             </div>
             <Button disabled={isLoading} className="rounded-xl">
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {t("auth.sendResetLink")}
+              {t("auth.sendResetCode")}
             </Button>
             <Button
               type="button"

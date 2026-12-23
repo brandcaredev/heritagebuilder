@@ -1,23 +1,22 @@
 "use client";
 
-import { Icons } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { useLocale } from "next-intl";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { getQueryClient } from "@/trpc/react";
+import type { User } from "@supabase/supabase-js";
+import EmailCodeForm from "../email-code-form";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type * as z from "zod";
 import { resend, signUpWithEmail } from "./signup-action";
 import { signUpSchema } from "./signup-schema";
-import {
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Loader2 } from "lucide-react";
 import { CastleIcon } from "@/components/icons/castle-icon";
 
@@ -25,35 +24,23 @@ type SignUpValues = z.infer<typeof signUpSchema>;
 
 export default function Register({
   switchDialog,
+  closeDialog,
 }: {
   switchDialog: () => void;
+  closeDialog: () => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
+  const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
-  const [confirmActive, setConfirmActive] = useState(false);
-  const [resendActive, setResendActive] = useState(false);
   const [email, setEmail] = useState("");
-  const [timeLeft, setTimeLeft] = useState(300);
 
-  useEffect(() => {
-    let timer: NodeJS.Timeout;
-    if (confirmActive && timeLeft > 0) {
-      timer = setInterval(() => {
-        setTimeLeft((prev) => {
-          if (prev <= 1) {
-            setResendActive(true);
-            clearInterval(timer);
-            return 0;
-          }
-          return prev - 1;
-        });
-      }, 1000);
-    }
-    return () => {
-      if (timer) clearInterval(timer);
-    };
-  }, [confirmActive, timeLeft]);
+  function onVerified(user: User) {
+    getQueryClient().setQueryData(["user"], { user });
+    toast.success(t("auth.accountVerified"));
+    closeDialog();
+    router.refresh();
+  }
 
   const {
     register,
@@ -70,61 +57,40 @@ export default function Register({
       formData.append("password", data.password);
       formData.append("email", data.email);
       formData.append("confirmPassword", data.confirmPassword);
-      const { message, isSuccess } = await signUpWithEmail(formData, locale);
+      const result = await signUpWithEmail(formData, locale);
 
-      if (!isSuccess) {
-        toast.error(message);
+      if (!result.isSuccess) {
+        toast.error(result.message);
         return;
       }
 
-      setEmail(data.email);
-      setConfirmActive(true);
-    } catch (error) {
+      if (result.user) {
+        onVerified(result.user);
+      } else {
+        setEmail(data.email);
+      }
+    } catch {
       toast.error(t("toast.registerError"));
     } finally {
       setIsLoading(false);
     }
   }
-  if (confirmActive) {
+  if (email) {
     return (
       <>
         <DialogHeader>
-          <DialogTitle className="flex flex-col space-y-2 text-center">
-            <h1 className="text-brown text-3xl font-bold">
-              {t("auth.signUpSuccess")}
-            </h1>
+          <DialogTitle className="text-brown text-center text-3xl font-bold">
+            {t("auth.verifyEmail")}
           </DialogTitle>
         </DialogHeader>
         <p className="text-brown-900 text-center">{t("auth.checkEmail")}</p>
-        <p className="text-brown-900 text-center text-xl font-bold">
-          {Math.floor(timeLeft / 60)}:
-          {(timeLeft % 60).toString().padStart(2, "0")}
-        </p>
-        <DialogFooter>
-          <Button
-            variant="outline"
-            onClick={() => switchDialog()}
-            className="w-full"
-          >
-            {t("auth.backToLogin")}
-          </Button>
-          <Button
-            onClick={async () => {
-              const { message, isSuccess } = await resend(email, locale);
-              if (isSuccess) {
-                toast.success(message);
-                setResendActive(false);
-                setTimeLeft(300);
-              } else {
-                toast.error(message);
-              }
-            }}
-            className="w-full"
-            disabled={!resendActive}
-          >
-            {t("auth.resendCode")}
-          </Button>
-        </DialogFooter>
+        <EmailCodeForm
+          email={email}
+          flow="signup"
+          onVerified={onVerified}
+          onResend={() => resend(email, locale)}
+          backToLogin={switchDialog}
+        />
       </>
     );
   }
